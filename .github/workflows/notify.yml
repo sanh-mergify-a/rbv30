@@ -1,0 +1,9 @@
+name: notify
+on: [push]
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    env:
+      DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+    steps:
+      - run: echo "pushed ${{ github.event.head_commit.message }}"
