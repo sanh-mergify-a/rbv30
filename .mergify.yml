@@ -1,0 +1,10 @@
+pull_request_rules:
+  - name: copy docs changes to release
+    conditions:
+      - base = main
+      - files ~= ^docs/
+      - -files ~= ^(?!docs/)
+    actions:
+      copy:
+        branches:
+          - release
